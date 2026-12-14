@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Materi IPAS tentang gerak, jarak, perpindahan, kelajuan, kecepatan, dan jenis-jenis gerak.">
+  <title>IPAS • Gerak</title>
+  <style>
+    :root {
+      --blue: #18766f;
+      --blue-soft: #edf5f1;
+      --navy: #183b38;
+      --text: #203330;
+      --muted: #687b74;
+      --pale: #f5f7f2;
+      --line: #e0e9e2;
+      --white: #fff;
+      --shadow: 0 12px 35px rgba(24, 59, 56, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0; font-family: Arial, Helvetica, sans-serif;
+      color: var(--text); line-height: 1.65; background: var(--white);
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1400px, calc(100% - 64px)); margin: auto; }
+    header {
+      height: 82px; position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { color: var(--blue); font-size: 24px; font-weight: 800; letter-spacing: -.6px; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: 15px; font-weight: 700; color: #344054; }
+    .nav-links a:hover { color: var(--blue); }
+    .menu-button { display: none; border: 0; background: var(--blue-soft); color: var(--blue); border-radius: 10px; padding: 9px 12px; font-size: 20px; cursor: pointer; }
+    .hero {
+      min-height: 600px; display: flex; align-items: center;
+      background: linear-gradient(112deg, #edf5f1 0%, #f7faff 55%, #fff 100%);
+    }
+    .hero-content { padding: 90px 0 110px; max-width: 760px; }
+    .eyebrow {
+      display: inline-block; color: var(--blue); background: #f8e8df;
+      border-radius: 999px; padding: 7px 16px; font-size: 14px; font-weight: 800;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(64px, 9vw, 100px); line-height: .98; letter-spacing: -4px; margin: 0 0 22px; color: #183b38; }
+    .hero p { color: #52665f; font-size: 20px; max-width: 720px; margin: 0 0 32px; }
+    .primary-button {
+      display: inline-block; background: var(--blue); color: white; font-weight: 800;
+      padding: 14px 24px; border-radius: 12px; box-shadow: 0 8px 18px rgba(24,118,111,.18);
+      transition: transform .2s, background .2s;
+    }
+    .primary-button:hover { transform: translateY(-2px); background: #125e58; }
+    section { padding: 86px 0; }
+    section.soft { background: var(--pale); }
+    .section-kicker { color: var(--blue); font-size: 15px; font-weight: 800; margin-bottom: 12px; }
+    h2 { font-size: clamp(32px, 4vw, 44px); letter-spacing: -1.2px; line-height: 1.15; margin: 0 0 14px; }
+    .section-intro { color: var(--muted); font-size: 18px; margin: 0 0 44px; }
+    .grid { display: grid; gap: 24px; }
+    .grid.three { grid-template-columns: repeat(3, 1fr); }
+    .grid.two { grid-template-columns: repeat(2, 1fr); }
+    .grid.four { grid-template-columns: repeat(4, 1fr); }
+    .grid.five { grid-template-columns: repeat(5, 1fr); }
+    .card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 22px;
+      padding: 30px 32px; box-shadow: var(--shadow); height: 100%;
+    }
+    .emoji { font-size: 31px; display: block; margin-bottom: 22px; }
+    .card h3 { font-size: 23px; margin: 0 0 12px; line-height: 1.25; }
+    .card p { color: var(--muted); margin: 0; font-size: 17px; }
+    .definition-card { border-left: 6px solid #df896c; padding: 30px 34px; }
+    .definition-card h3 { font-size: 21px; margin-bottom: 4px; }
+    .definition-card p { color: var(--text); }
+    .example { border-left: 4px solid #df896c;
+      margin-top: 28px; background: #f8eee8; border-radius: 16px;
+      padding: 22px 26px; font-size: 17px;
+    }
+    .formula {
+      margin-top: 28px; background: #183b38; color: white; text-align: center;
+      border-radius: 16px; padding: 27px 16px; font-size: 27px; font-weight: 800;
+      letter-spacing: .5px;
+    }
+    .type-card { padding: 26px; }
+    .type-card h3 { font-size: 21px; }
+    .type-card p { font-size: 16px; }
+    .conclusion { background: var(--navy); color: white; text-align: center; padding: 85px 24px; }
+    .conclusion .section-kicker { color: #e99a7b; }
+    .conclusion h2 { font-size: clamp(34px, 5vw, 46px); }
+    .conclusion p { max-width: 800px; margin: 18px auto 0; color: #dce5f5; font-size: 18px; }
+    footer { background: #111a2b; color: #aebbd0; text-align: center; padding: 22px; font-size: 14px; }
+    @media (max-width: 1050px) {
+      .grid.five { grid-template-columns: repeat(3, 1fr); }
+      .grid.four { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { gap: 18px; }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(100% - 36px, 560px); }
+      header { height: 70px; }
+      .brand { font-size: 21px; }
+      .menu-button { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 69px; left: 0; right: 0;
+        padding: 18px; background: white; border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: stretch; gap: 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 11px 8px; }
+      .hero { min-height: 520px; }
+      .hero-content { padding: 75px 0; }
+      h1 { letter-spacing: -2px; }
+      .hero p { font-size: 18px; }
+      section { padding: 66px 0; }
+      .section-intro { font-size: 16px; margin-bottom: 30px; }
+      .grid.three, .grid.two, .grid.four, .grid.five { grid-template-columns: 1fr; }
+      .card { padding: 26px; }
+      .formula { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav container" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda">IPAS • GERAK</a>
+      <button class="menu-button" id="menuButton" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#pengertian">Pengertian</a>
+        <a href="#jarak">Jarak</a>
+        <a href="#kelajuan">Kelajuan</a>
+        <a href="#jenis">Jenis Gerak</a>
+        <a href="#contoh">Contoh</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">MATERI IPAS • FISIKA</span>
+          <h1>GERAK</h1>
+          <p>Mengenal bagaimana benda berpindah posisi, bagaimana geraknya diukur, dan bagaimana konsep gerak dapat ditemukan dalam kehidupan sehari-hari.</p>
+          <a class="primary-button" href="#pengertian">Mulai Belajar ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="pengertian">
+      <div class="container">
+        <div class="section-kicker">01 • DASAR</div>
+        <h2>Apa itu Gerak?</h2>
+        <p class="section-intro">Gerak adalah perubahan posisi suatu benda terhadap titik acuan dalam selang waktu tertentu.</p>
+        <div class="grid three">
+          <article class="card">
+            <span class="emoji">📍</span><h3>Posisi</h3>
+            <p>Menunjukkan letak suatu benda terhadap titik atau objek yang dijadikan acuan.</p>
+          </article>
+          <article class="card">
+            <span class="emoji">⏱️</span><h3>Waktu</h3>
+            <p>Digunakan untuk mengetahui berapa lama suatu benda mengalami perubahan posisi.</p>
+          </article>
+          <article class="card">
+            <span class="emoji">🚙</span><h3>Titik Acuan</h3>
+            <p>Suatu benda dapat dianggap bergerak atau diam bergantung pada titik acuan yang digunakan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="jarak">
+      <div class="container">
+        <div class="section-kicker">02 • PENGUKURAN</div>
+        <h2>Jarak &amp; Perpindahan</h2>
+        <p class="section-intro">Keduanya berhubungan dengan perubahan posisi, tetapi memiliki pengertian yang berbeda.</p>
+        <div class="grid two">
+          <article class="card definition-card">
+            <h3>📏 Jarak</h3>
+            <p>Jarak adalah panjang seluruh lintasan yang ditempuh oleh suatu benda. Jarak merupakan besaran skalar.</p>
+          </article>
+          <article class="card definition-card">
+            <h3>🧭 Perpindahan</h3>
+            <p>Perpindahan adalah perubahan posisi dari titik awal ke titik akhir dan memiliki arah.</p>
+          </article>
+        </div>
+        <div class="example"><strong>Contoh:</strong> Seseorang berjalan 5 meter ke timur lalu 3 meter ke barat. Jarak yang ditempuh adalah <strong>8 meter</strong>, sedangkan perpindahannya adalah <strong>2 meter ke timur</strong>.</div>
+      </div>
+    </section>
+
+    <section class="soft" id="kelajuan">
+      <div class="container">
+        <div class="section-kicker">03 • PERHITUNGAN</div>
+        <h2>Kelajuan &amp; Kecepatan</h2>
+        <p class="section-intro">Konsep ini digunakan untuk mengetahui seberapa cepat suatu benda bergerak.</p>
+        <div class="grid two">
+          <article class="card definition-card">
+            <h3>⚡ Kelajuan</h3>
+            <p>Kelajuan adalah perbandingan antara jarak yang ditempuh dengan waktu yang diperlukan.</p>
+            <div class="formula">v = s / t</div>
+          </article>
+          <article class="card definition-card">
+            <h3>🧭 Kecepatan</h3>
+            <p>Kecepatan adalah perbandingan antara perpindahan dengan waktu dan memperhatikan arah gerak benda.</p>
+            <div class="formula">v = Δs / t</div>
+          </article>
+        </div>
+        <div class="example"><strong>Contoh perhitungan:</strong><br>Sebuah sepeda menempuh jarak 100 meter dalam waktu 20 detik.<br><br>Kelajuan = 100 ÷ 20 = <strong>5 m/s</strong>.</div>
+      </div>
+    </section>
+
+    <section id="jenis">
+      <div class="container">
+        <div class="section-kicker">04 • KLASIFIKASI</div>
+        <h2>Jenis-Jenis Gerak</h2>
+        <p class="section-intro">Gerak dapat dibedakan berdasarkan bentuk lintasan dan karakteristik pergerakannya.</p>
+        <div class="grid five">
+          <article class="card type-card"><span class="emoji">➡️</span><h3>Gerak Lurus</h3><p>Gerak benda yang memiliki lintasan berbentuk garis lurus. Gerak lurus dapat berupa gerak horizontal maupun vertikal.</p></article>
+          <article class="card type-card"><span class="emoji">↔️</span><h3>Gerak Horizontal</h3><p>Gerak benda pada arah mendatar atau sejajar dengan permukaan tanah. Contohnya mobil yang bergerak di jalan lurus.</p></article>
+          <article class="card type-card"><span class="emoji">↕️</span><h3>Gerak Vertikal</h3><p>Gerak benda pada arah tegak lurus terhadap permukaan tanah, seperti benda yang dilempar ke atas atau jatuh ke bawah.</p></article>
+          <article class="card type-card"><span class="emoji">⏩</span><h3>GLB</h3><p>Gerak Lurus Beraturan adalah gerak pada lintasan lurus dengan kecepatan tetap dan percepatan nol.</p></article>
+          <article class="card type-card"><span class="emoji">🚀</span><h3>GLBB</h3><p>Gerak Lurus Berubah Beraturan adalah gerak lurus dengan percepatan tetap sehingga kecepatannya berubah secara teratur.</p></article>
+          <article class="card type-card"><span class="emoji">⬆️</span><h3>GVA</h3><p>Gerak Vertikal ke Atas adalah gerak benda yang dilempar ke atas dengan kecepatan awal tertentu dan dipengaruhi gravitasi.</p></article>
+          <article class="card type-card"><span class="emoji">⬇️</span><h3>GVB</h3><p>Gerak Vertikal ke Bawah adalah gerak benda yang bergerak ke bawah dengan kecepatan awal tertentu dan dipengaruhi gravitasi.</p></article>
+          <article class="card type-card"><span class="emoji">🍎</span><h3>GJB</h3><p>Gerak Jatuh Bebas adalah gerak benda yang jatuh tanpa kecepatan awal dan hanya dipengaruhi oleh gravitasi.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="contoh">
+      <div class="container">
+        <div class="section-kicker">05 • KEHIDUPAN NYATA</div>
+        <h2>Gerak di Sekitar Kita</h2>
+        <p class="section-intro">Konsep gerak bukan hanya ada di buku. Kita menemukannya hampir setiap hari.</p>
+        <div class="grid four">
+          <article class="card"><span class="emoji">🚙</span><h3>Mobil</h3><p>Mobil mengalami perubahan posisi terhadap jalan.</p></article>
+          <article class="card"><span class="emoji">🚲</span><h3>Sepeda</h3><p>Sepeda bergerak ketika diberi gaya melalui kayuhan.</p></article>
+          <article class="card"><span class="emoji">⚽</span><h3>Bola</h3><p>Bola dapat bergerak lurus maupun membentuk lintasan parabola.</p></article>
+          <article class="card"><span class="emoji">🌎</span><h3>Bumi</h3><p>Bumi melakukan rotasi pada porosnya dan revolusi mengelilingi Matahari.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="conclusion">
+      <div class="section-kicker">KESIMPULAN</div>
+      <h2>Gerak ada di mana-mana.</h2>
+      <p>Gerak merupakan perubahan posisi benda terhadap titik acuan. Untuk mempelajarinya, kita dapat menggunakan konsep jarak, perpindahan, waktu, kelajuan, dan kecepatan.</p>
+    </section>
+  </main>
+  <footer>© 2026 IPAS • GERAK — Media Pembelajaran</footer>
+
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.textContent = isOpen ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.textContent = '☰';
+      });
+    });
+  </script>
+</body>
+</html>
